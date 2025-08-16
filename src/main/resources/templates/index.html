@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Index</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+</head>
+
+<body>
+    <table class="table table-striped table-hover w-50 m-4 caption-top">
+        <caption>
+            LIST DATA
+        </caption>
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Merk</th>
+                <th scope="col">Model</th>
+                <th scope="col">Name</th>
+                <th scope="col">Addres</th>
+            </tr>
+        </thead>
+        <tbody class="table-group-divider">
+            <tr th:each="data : ${carUser}">
+                <td th:text="${data.car.id}"></td>
+                <td th:text="${data.car.merk}"></td>
+                <td th:text="${data.car.model}"></td>
+                <td th:text="${data.user.name}"></td>
+                <td th:text="${data.user.address}"></td>
+            </tr>
+        </tbody>
+        
+    </table>
+    <a class="btn btn-primary" th:href="@{car}">
+        To Car Page
+    </a>
+    <a class="btn btn-primary" th:href="@{user}">
+        To User Page
+    </a>
+</body>
+
+</html>
